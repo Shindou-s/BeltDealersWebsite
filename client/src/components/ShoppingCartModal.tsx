@@ -1,7 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { X, Plus, Minus, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sheet";
+import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetDescription } from "@/components/ui/sheet";
 import { Separator } from "@/components/ui/separator";
 import { useCart } from "@/lib/cart-context";
 import type { Product } from "@shared/schema";
@@ -33,6 +33,9 @@ export function ShoppingCartModal({ open, onOpenChange }: ShoppingCartModalProps
         <SheetContent side="right" className="w-96">
           <SheetHeader>
             <SheetTitle className="text-xl font-bold text-leather-dark">Shopping Cart</SheetTitle>
+            <SheetDescription>
+              Your cart is currently empty. Browse our collection to add items.
+            </SheetDescription>
           </SheetHeader>
           <div className="flex flex-col items-center justify-center h-64 text-center">
             <div className="text-gray-400 mb-4">
@@ -69,6 +72,9 @@ export function ShoppingCartModal({ open, onOpenChange }: ShoppingCartModalProps
               <X className="h-4 w-4" />
             </Button>
           </div>
+          <SheetDescription>
+            Review and manage items in your shopping cart. Proceed to checkout when ready.
+          </SheetDescription>
         </SheetHeader>
 
         {/* Cart Items */}
